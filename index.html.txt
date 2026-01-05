@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Navigasi Kota Pematangsiantar</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    #map { height: 500px; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-blue-700 text-white p-6 shadow">
+    <h1 class="text-3xl font-bold">Sistem Navigasi Kota Pematangsiantar</h1>
+    <p class="text-sm">Berbasis Peta Real & OpenStreetMap</p>
+  </header>
+
+  <!-- Hero -->
+  <section class="p-10 bg-white text-center">
+    <h2 class="text-3xl font-semibold mb-4">Navigasi & Informasi Lalu Lintas Kota Pematangsiantar</h2>
+    <p class="max-w-2xl mx-auto">Website ini dikembangkan untuk membantu masyarakat menemukan rute terbaik, memantau titik kemacetan, serta mendukung konsep Smart City di Kota Pematangsiantar.</p>
+  </section>
+
+  <!-- Map Section -->
+  <section class="p-8">
+    <h3 class="text-2xl font-bold mb-4 text-center">Peta Real Kota Pematangsiantar</h3>
+    <div id="map" class="rounded shadow"></div>
+  </section>
+
+  <!-- Features -->
+  <section class="p-8 bg-white">
+    <h3 class="text-2xl font-bold text-center mb-6">Fitur Pengembangan Website</h3>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-gray-100 p-5 rounded shadow">
+        <h4 class="font-semibold text-lg mb-2">🗺️ Peta Interaktif</h4>
+        <p>Menampilkan peta real Kota Pematangsiantar berbasis OpenStreetMap.</p>
+      </div>
+      <div class="bg-gray-100 p-5 rounded shadow">
+        <h4 class="font-semibold text-lg mb-2">🚦 Titik Rawan Kemacetan</h4>
+        <p>Marker lokasi simpang jalan, pasar, dan area padat kendaraan.</p>
+      </div>
+      <div class="bg-gray-100 p-5 rounded shadow">
+        <h4 class="font-semibold text-lg mb-2">📍 Lokasi Penting</h4>
+        <p>Rumah sakit, kantor pemerintah, sekolah, dan fasilitas umum.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+    <p>&copy; 2026 Sistem Navigasi Kota Pematangsiantar</p>
+    <p class="text-sm">Pengembangan Website Smart City</p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Inisialisasi peta Kota Pematangsiantar
+    var map = L.map('map').setView([2.9595, 99.0687], 13);
+
+    // Tile OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Marker lokasi penting
+    L.marker([2.9595, 99.0687]).addTo(map)
+      .bindPopup('<b>Pusat Kota Pematangsiantar</b><br>Area pusat aktivitas kota');
+
+    L.marker([2.9578, 99.0671]).addTo(map)
+      .bindPopup('<b>RSUD dr. Djasamen Saragih</b>');
+
+    L.marker([2.9613, 99.0644]).addTo(map)
+      .bindPopup('<b>Pasar Horas</b><br>Titik rawan kemacetan');
+
+    L.marker([2.9556, 99.0709]).addTo(map)
+      .bindPopup('<b>Simpang Dua</b><br>Kepadatan lalu lintas tinggi');
+  </script>
+
+</body>
+</html>
+
